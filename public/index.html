@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HostelHub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>HostelHub</h1>
+    <p class="subtitle">Hostel Issue Reporting & Maintenance Tracking</p>
+
+    <div class="tabs">
+      <button id="tab-student-auth" class="active">Student Login / Register</button>
+      <button id="tab-admin-auth">Admin Login</button>
+      <button id="tab-student-dashboard" class="hidden">Student Dashboard</button>
+      <button id="tab-admin-dashboard" class="hidden">Admin Dashboard</button>
+    </div>
+
+    <!-- Auth Section -->
+    <div id="auth-section">
+      <!-- Student Auth -->
+      <div id="student-auth">
+        <h2>Student Registration</h2>
+        <form id="student-register-form">
+          <input type="text" id="student-register-name" placeholder="Name" required />
+          <input type="email" id="student-register-email" placeholder="Email" required />
+          <input type="password" id="student-register-password" placeholder="Password" required />
+          <button type="submit">Register</button>
+        </form>
+
+        <h2>Student Login</h2>
+        <form id="student-login-form">
+          <input type="email" id="student-login-email" placeholder="Email" required />
+          <input type="password" id="student-login-password" placeholder="Password" required />
+          <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <!-- Admin Auth -->
+      <div id="admin-auth" class="hidden">
+        <h2>Admin Registration</h2>
+        <form id="admin-register-form">
+          <input type="text" id="admin-register-name" placeholder="Name" required />
+          <input type="email" id="admin-register-email" placeholder="Email" required />
+          <input type="password" id="admin-register-password" placeholder="Password" required />
+          <select id="admin-register-dept" required>
+            <option value="">Select Department</option>
+            <option>Electrical</option>
+            <option>Plumbing</option>
+            <option>Mess</option>
+            <option>Internet</option>
+            <option>Others</option>
+          </select>
+          <button type="submit">Register</button>
+        </form>
+
+        <h2>Admin Login</h2>
+        <form id="admin-login-form">
+          <input type="email" id="admin-login-email" placeholder="Email" required />
+          <input type="password" id="admin-login-password" placeholder="Password" required />
+          <button type="submit">Login</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="student-dashboard" class="hidden">
+      <div class="dashboard-header">
+        <h2>Student Dashboard</h2>
+        <button id="student-logout">Logout</button>
+      </div>
+
+      <h3>Raise a Complaint</h3>
+      <form id="complaint-form" enctype="multipart/form-data">
+        <input type="text" id="complaint-title" placeholder="Title" required />
+        <textarea id="complaint-description" placeholder="Description" required></textarea>
+        <select id="complaint-category" required>
+          <option value="">Select Category</option>
+          <option>Electrical</option>
+          <option>Plumbing</option>
+          <option>Mess</option>
+          <option>Internet</option>
+          <option>Others</option>
+        </select>
+        <select id="complaint-priority" required>
+          <option value="LOW">Low</option>
+          <option value="MEDIUM" selected>Medium</option>
+          <option value="HIGH">High</option>
+        </select>
+        <input type="file" id="complaint-image" />
+        <button type="submit">Submit Complaint</button>
+      </form>
+
+      <h3>My Complaints</h3>
+      <div id="my-complaints"></div>
+
+      <h3>Notifications</h3>
+      <div id="student-notifications"></div>
+
+      <h3>Comments / Chat</h3>
+      <div id="student-chat">
+        <select id="student-chat-complaint-select">
+          <option value="">Select Complaint</option>
+        </select>
+        <div id="student-chat-messages" class="chat-box"></div>
+        <form id="student-chat-form">
+          <input type="text" id="student-chat-input" placeholder="Type message..." required />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="hidden">
+      <div class="dashboard-header">
+        <h2>Admin Dashboard</h2>
+        <button id="admin-logout">Logout</button>
+      </div>
+
+      <h3>Filter Complaints</h3>
+      <div class="filters">
+        <select id="admin-filter-status">
+          <option value="">Status (All)</option>
+          <option value="OPEN">Open</option>
+          <option value="IN_PROGRESS">In Progress</option>
+          <option value="RESOLVED">Resolved</option>
+        </select>
+        <select id="admin-filter-category">
+          <option value="">Category (All)</option>
+          <option>Electrical</option>
+          <option>Plumbing</option>
+          <option>Mess</option>
+          <option>Internet</option>
+          <option>Others</option>
+        </select>
+        <select id="admin-filter-priority">
+          <option value="">Priority (All)</option>
+          <option value="HIGH">High</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="LOW">Low</option>
+        </select>
+        <label>
+          <input type="checkbox" id="admin-filter-my" />
+          Only My Assigned
+        </label>
+        <button id="admin-filter-apply">Apply Filters</button>
+      </div>
+
+      <h3>Complaints</h3>
+      <div id="admin-complaints"></div>
+
+      <h3>Analytics</h3>
+      <div id="admin-analytics"></div>
+
+      <h3>Comments / Chat</h3>
+      <div id="admin-chat">
+        <select id="admin-chat-complaint-select">
+          <option value="">Select Complaint</option>
+        </select>
+        <div id="admin-chat-messages" class="chat-box"></div>
+        <form id="admin-chat-form">
+          <input type="text" id="admin-chat-input" placeholder="Type message..." required />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

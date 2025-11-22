@@ -1,0 +1,22 @@
+# Node modules
+node_modules/
+
+
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Uploads folder (optional)
+uploads/
+
+# Cache
+.cache/
+dist/
