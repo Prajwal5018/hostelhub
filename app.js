@@ -34,6 +34,7 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
+// JWT helper
 function generateToken(user) {
   const payload = {
     id: user.id,
@@ -45,8 +46,21 @@ function generateToken(user) {
 
 /* ========== AUTH ========== */
 
+/**
+ * Secure registration:
+ * - Default role is "student"
+ * - To become admin, must send role="admin" + correct adminKey = ADMIN_SECRET
+ *   otherwise request is rejected.
+ */
 app.post('/api/auth/register', async (req, res) => {
-  const { name, email, password, role = 'student', department = null } = req.body;
+  const {
+    name,
+    email,
+    password,
+    role = 'student',
+    department = null,
+    adminKey // NEW FIELD for admin security
+  } = req.body;
 
   if (!name || !email || !password) {
     return res.status(400).json({ message: 'Name, email and password are required' });
@@ -58,15 +72,28 @@ app.post('/api/auth/register', async (req, res) => {
       return res.status(400).json({ message: 'Email already registered' });
     }
 
+    // Determine final role & department
+    let finalRole = 'student';
+    let finalDept = null;
+
+    if (role === 'admin') {
+      // Only allow admin creation if secret key matches
+      if (!adminKey || adminKey !== process.env.ADMIN_SECRET) {
+        return res.status(403).json({ message: 'Invalid admin secret key' });
+      }
+      finalRole = 'admin';
+      finalDept = department || null;
+    }
+
     const id = uuidv4();
     const password_hash = await bcrypt.hash(password, 10);
 
     await pool.query(
       'INSERT INTO users (id, name, email, password_hash, role, department) VALUES (?, ?, ?, ?, ?, ?)',
-      [id, name, email, password_hash, role, department]
+      [id, name, email, password_hash, finalRole, finalDept]
     );
 
-    res.status(201).json({ message: 'User registered successfully' });
+    res.status(201).json({ message: `User registered successfully as ${finalRole}` });
   } catch (err) {
     console.error('Register error:', err);
     res.status(500).json({ message: 'Server error' });
@@ -117,6 +144,7 @@ app.post('/api/complaints', authMiddleware, upload.single('image'), async (req, 
     const id = uuidv4();
     let assigned_admin_id = null;
 
+    // auto-assign admin based on department/category
     const [admins] = await pool.query(
       'SELECT id FROM users WHERE role = "admin" AND department = ?',
       [category]
@@ -326,7 +354,7 @@ app.patch('/api/notifications/:id/read', authMiddleware, async (req, res) => {
   }
 });
 
-/* ========== ANALYTICS (ADMIN) ========== */
+/* ========== ANALYTICS ========== */
 
 app.get('/api/admin/stats', authMiddleware, adminOnly, async (req, res) => {
   try {
@@ -356,9 +384,13 @@ app.get('/api/admin/stats', authMiddleware, adminOnly, async (req, res) => {
   }
 });
 
+/* ========== HEALTH CHECK ========== */
+
 app.get('/api/health', (req, res) => {
   res.json({ ok: true });
 });
+
+/* ========== SERVER START ========== */
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, async () => {

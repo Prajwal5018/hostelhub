@@ -2,171 +2,237 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>HostelHub</title>
+  <title>HostelHub – Smart Hostel Maintenance</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>HostelHub</h1>
-    <p class="subtitle">Hostel Issue Reporting & Maintenance Tracking</p>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-left">
+        <h1>HostelHub</h1>
+        <p class="hero-tagline">Report. Track. Resolve – Smarter maintenance for hostels & PGs.</p>
+        <div class="hero-badges">
+          <span>L1: Core features</span>
+          <span>L2: Chat & Images</span>
+          <span>L3: Analytics & Alerts</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <h2>Quick Overview</h2>
+          <ul>
+            <li>🎓 Student portal for raising issues</li>
+            <li>🧑‍💼 Warden/admin dashboard</li>
+            <li>💬 Real-time comments</li>
+            <li>📊 Live analytics</li>
+          </ul>
+        </div>
+      </div>
+    </header>
 
-    <div class="tabs">
-      <button id="tab-student-auth" class="active">Student Login / Register</button>
-      <button id="tab-admin-auth">Admin Login</button>
-      <button id="tab-student-dashboard" class="hidden">Student Dashboard</button>
-      <button id="tab-admin-dashboard" class="hidden">Admin Dashboard</button>
-    </div>
-
-    <!-- Auth Section -->
-    <div id="auth-section">
-      <!-- Student Auth -->
-      <div id="student-auth">
-        <h2>Student Registration</h2>
-        <form id="student-register-form">
-          <input type="text" id="student-register-name" placeholder="Name" required />
-          <input type="email" id="student-register-email" placeholder="Email" required />
-          <input type="password" id="student-register-password" placeholder="Password" required />
-          <button type="submit">Register</button>
-        </form>
-
-        <h2>Student Login</h2>
-        <form id="student-login-form">
-          <input type="email" id="student-login-email" placeholder="Email" required />
-          <input type="password" id="student-login-password" placeholder="Password" required />
-          <button type="submit">Login</button>
-        </form>
+    <main class="main-card">
+      <div class="tabs">
+        <button id="tab-student-auth" class="active">Student</button>
+        <button id="tab-admin-auth">Admin</button>
+        <button id="tab-student-dashboard" class="hidden">Student Dashboard</button>
+        <button id="tab-admin-dashboard" class="hidden">Admin Dashboard</button>
       </div>
 
-      <!-- Admin Auth -->
-      <div id="admin-auth" class="hidden">
-        <h2>Admin Registration</h2>
-        <form id="admin-register-form">
-          <input type="text" id="admin-register-name" placeholder="Name" required />
-          <input type="email" id="admin-register-email" placeholder="Email" required />
-          <input type="password" id="admin-register-password" placeholder="Password" required />
-          <select id="admin-register-dept" required>
-            <option value="">Select Department</option>
-            <option>Electrical</option>
-            <option>Plumbing</option>
-            <option>Mess</option>
-            <option>Internet</option>
-            <option>Others</option>
-          </select>
-          <button type="submit">Register</button>
-        </form>
+      <!-- AUTH SECTION -->
+      <section id="auth-section">
+        <!-- Student Auth -->
+        <div id="student-auth" class="auth-grid">
+          <div class="auth-box">
+            <h2>Student Registration</h2>
+            <form id="student-register-form">
+              <input type="text" id="student-register-name" placeholder="Full Name" required />
+              <input type="email" id="student-register-email" placeholder="College Email" required />
+              <input type="password" id="student-register-password" placeholder="Password" required />
+              <button type="submit">Create Student Account</button>
+            </form>
+          </div>
 
-        <h2>Admin Login</h2>
-        <form id="admin-login-form">
-          <input type="email" id="admin-login-email" placeholder="Email" required />
-          <input type="password" id="admin-login-password" placeholder="Password" required />
-          <button type="submit">Login</button>
-        </form>
-      </div>
-    </div>
+          <div class="auth-box">
+            <h2>Student Login</h2>
+            <form id="student-login-form">
+              <input type="email" id="student-login-email" placeholder="Email" required />
+              <input type="password" id="student-login-password" placeholder="Password" required />
+              <button type="submit">Login as Student</button>
+            </form>
+          </div>
+        </div>
 
-    <!-- Student Dashboard -->
-    <div id="student-dashboard" class="hidden">
-      <div class="dashboard-header">
-        <h2>Student Dashboard</h2>
-        <button id="student-logout">Logout</button>
-      </div>
+        <!-- Admin Auth -->
+        <div id="admin-auth" class="auth-grid hidden">
+          <div class="auth-box">
+            <h2>Admin Registration</h2>
+            <p class="small-text">Only wardens / authorized staff who know the secret key can register.</p>
+            <form id="admin-register-form">
+              <input type="text" id="admin-register-name" placeholder="Admin Name" required />
+              <input type="email" id="admin-register-email" placeholder="Official Email" required />
+              <input type="password" id="admin-register-password" placeholder="Password" required />
+              <select id="admin-register-dept" required>
+                <option value="">Select Department</option>
+                <option>Electrical</option>
+                <option>Plumbing</option>
+                <option>Mess</option>
+                <option>Internet</option>
+                <option>Others</option>
+              </select>
+              <!-- NEW: Admin secret key -->
+              <input type="password" id="admin-register-key" placeholder="Admin Secret Key" required />
+              <button type="submit">Register Admin</button>
+            </form>
+          </div>
 
-      <h3>Raise a Complaint</h3>
-      <form id="complaint-form" enctype="multipart/form-data">
-        <input type="text" id="complaint-title" placeholder="Title" required />
-        <textarea id="complaint-description" placeholder="Description" required></textarea>
-        <select id="complaint-category" required>
-          <option value="">Select Category</option>
-          <option>Electrical</option>
-          <option>Plumbing</option>
-          <option>Mess</option>
-          <option>Internet</option>
-          <option>Others</option>
-        </select>
-        <select id="complaint-priority" required>
-          <option value="LOW">Low</option>
-          <option value="MEDIUM" selected>Medium</option>
-          <option value="HIGH">High</option>
-        </select>
-        <input type="file" id="complaint-image" />
-        <button type="submit">Submit Complaint</button>
-      </form>
+          <div class="auth-box">
+            <h2>Admin Login</h2>
+            <form id="admin-login-form">
+              <input type="email" id="admin-login-email" placeholder="Email" required />
+              <input type="password" id="admin-login-password" placeholder="Password" required />
+              <button type="submit">Login as Admin</button>
+            </form>
+          </div>
+        </div>
+      </section>
 
-      <h3>My Complaints</h3>
-      <div id="my-complaints"></div>
+      <!-- STUDENT DASHBOARD -->
+      <section id="student-dashboard" class="hidden">
+        <div class="dashboard-header">
+          <div>
+            <h2>Student Dashboard</h2>
+            <p class="muted">Raise new issues, track status, and chat with wardens.</p>
+          </div>
+          <button id="student-logout" class="outline-btn">Logout</button>
+        </div>
 
-      <h3>Notifications</h3>
-      <div id="student-notifications"></div>
+        <div class="grid-2">
+          <div>
+            <h3>Raise a Complaint</h3>
+            <form id="complaint-form" enctype="multipart/form-data" class="card">
+              <input type="text" id="complaint-title" placeholder="Issue title (e.g., Fan not working)" required />
+              <textarea id="complaint-description" placeholder="Describe the issue in detail..." required></textarea>
+              <div class="inline-fields">
+                <select id="complaint-category" required>
+                  <option value="">Category</option>
+                  <option>Electrical</option>
+                  <option>Plumbing</option>
+                  <option>Mess</option>
+                  <option>Internet</option>
+                  <option>Others</option>
+                </select>
+                <select id="complaint-priority" required>
+                  <option value="LOW">Low</option>
+                  <option value="MEDIUM" selected>Medium</option>
+                  <option value="HIGH">High</option>
+                </select>
+              </div>
+              <label class="file-input-label">
+                <span>📎 Attach image (optional)</span>
+                <input type="file" id="complaint-image" />
+              </label>
+              <button type="submit">Submit Complaint</button>
+            </form>
+          </div>
 
-      <h3>Comments / Chat</h3>
-      <div id="student-chat">
-        <select id="student-chat-complaint-select">
-          <option value="">Select Complaint</option>
-        </select>
-        <div id="student-chat-messages" class="chat-box"></div>
-        <form id="student-chat-form">
-          <input type="text" id="student-chat-input" placeholder="Type message..." required />
-          <button type="submit">Send</button>
-        </form>
-      </div>
-    </div>
+          <div>
+            <h3>Notifications</h3>
+            <div id="student-notifications" class="card small-scroll"></div>
 
-    <!-- Admin Dashboard -->
-    <div id="admin-dashboard" class="hidden">
-      <div class="dashboard-header">
-        <h2>Admin Dashboard</h2>
-        <button id="admin-logout">Logout</button>
-      </div>
+            <h3 style="margin-top: 20px;">My Complaints</h3>
+            <div id="my-complaints" class="card medium-scroll"></div>
+          </div>
+        </div>
 
-      <h3>Filter Complaints</h3>
-      <div class="filters">
-        <select id="admin-filter-status">
-          <option value="">Status (All)</option>
-          <option value="OPEN">Open</option>
-          <option value="IN_PROGRESS">In Progress</option>
-          <option value="RESOLVED">Resolved</option>
-        </select>
-        <select id="admin-filter-category">
-          <option value="">Category (All)</option>
-          <option>Electrical</option>
-          <option>Plumbing</option>
-          <option>Mess</option>
-          <option>Internet</option>
-          <option>Others</option>
-        </select>
-        <select id="admin-filter-priority">
-          <option value="">Priority (All)</option>
-          <option value="HIGH">High</option>
-          <option value="MEDIUM">Medium</option>
-          <option value="LOW">Low</option>
-        </select>
-        <label>
-          <input type="checkbox" id="admin-filter-my" />
-          Only My Assigned
-        </label>
-        <button id="admin-filter-apply">Apply Filters</button>
-      </div>
+        <h3>Comments / Chat</h3>
+        <div class="card chat-card">
+          <div class="chat-header">
+            <select id="student-chat-complaint-select">
+              <option value="">Select a complaint to open chat</option>
+            </select>
+          </div>
+          <div id="student-chat-messages" class="chat-box"></div>
+          <form id="student-chat-form" class="chat-input-row">
+            <input type="text" id="student-chat-input" placeholder="Type your message..." required />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </section>
 
-      <h3>Complaints</h3>
-      <div id="admin-complaints"></div>
+      <!-- ADMIN DASHBOARD -->
+      <section id="admin-dashboard" class="hidden">
+        <div class="dashboard-header">
+          <div>
+            <h2>Admin Dashboard</h2>
+            <p class="muted">Monitor, assign and resolve issues across departments.</p>
+          </div>
+          <button id="admin-logout" class="outline-btn">Logout</button>
+        </div>
 
-      <h3>Analytics</h3>
-      <div id="admin-analytics"></div>
+        <div class="grid-2">
+          <div>
+            <h3>Filter Complaints</h3>
+            <div class="card">
+              <div class="filters">
+                <select id="admin-filter-status">
+                  <option value="">Status (All)</option>
+                  <option value="OPEN">Open</option>
+                  <option value="IN_PROGRESS">In Progress</option>
+                  <option value="RESOLVED">Resolved</option>
+                </select>
+                <select id="admin-filter-category">
+                  <option value="">Category (All)</option>
+                  <option>Electrical</option>
+                  <option>Plumbing</option>
+                  <option>Mess</option>
+                  <option>Internet</option>
+                  <option>Others</option>
+                </select>
+                <select id="admin-filter-priority">
+                  <option value="">Priority (All)</option>
+                  <option value="HIGH">High</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="LOW">Low</option>
+                </select>
+              </div>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="admin-filter-my" />
+                Show only complaints assigned to me
+              </label>
+              <button id="admin-filter-apply">Apply Filters</button>
+            </div>
 
-      <h3>Comments / Chat</h3>
-      <div id="admin-chat">
-        <select id="admin-chat-complaint-select">
-          <option value="">Select Complaint</option>
-        </select>
-        <div id="admin-chat-messages" class="chat-box"></div>
-        <form id="admin-chat-form">
-          <input type="text" id="admin-chat-input" placeholder="Type message..." required />
-          <button type="submit">Send</button>
-        </form>
-      </div>
-    </div>
+            <h3>Complaints</h3>
+            <div id="admin-complaints" class="card medium-scroll"></div>
+          </div>
 
-    <div id="toast" class="toast hidden"></div>
+          <div>
+            <h3>Analytics</h3>
+            <div id="admin-analytics" class="card"></div>
+
+            <h3 style="margin-top: 20px;">Comments / Chat</h3>
+            <div class="card chat-card">
+              <div class="chat-header">
+                <select id="admin-chat-complaint-select">
+                  <option value="">Select a complaint</option>
+                </select>
+              </div>
+              <div id="admin-chat-messages" class="chat-box"></div>
+              <form id="admin-chat-form" class="chat-input-row">
+                <input type="text" id="admin-chat-input" placeholder="Type your message..." required />
+                <button type="submit">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <footer class="footer">
+      <span>HostelHub • Built for CEC Hackathon</span>
+    </footer>
   </div>
 
   <script src="app.js"></script>
